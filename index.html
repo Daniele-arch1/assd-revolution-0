@@ -16,7 +16,7 @@
 <meta property="og:title" content="Palestra a Gorizia — A.S.D. Revolution Sport">
 <meta property="og:description" content="A.S.D. Revolution Sport: sala pesi, macchinari, sala cardio e corsi. Scopri gli orari, dove si trova la palestra e abbonati ora.">
 <meta property="og:url" content="https://www.asdrevolutionsport.it/">
-<meta property="og:image" content="https://www.asdrevolutionsport.it/img/hero%20scorrimento%201.jpeg">
+<meta property="og:image" content="https://www.asdrevolutionsport.it/img/allenamento-macchinari-palestra-gorizia.jpeg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1066">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   "description": "Palestra a Gorizia con sala pesi, macchinari e sala cardio.",
   "url": "https://www.asdrevolutionsport.it/",
   "logo": "https://www.asdrevolutionsport.it/img/logo-512.jpg",
-  "image": "https://www.asdrevolutionsport.it/img/hero%20scorrimento%201.jpeg",
+  "image": "https://www.asdrevolutionsport.it/img/allenamento-macchinari-palestra-gorizia.jpeg",
   "telephone": "+39 328 479 0333",
   "email": "revolutionsportgo@gmail.com",
   "priceRange": "€",
@@ -50,14 +50,18 @@
   ]
 }
 </script>
+<link rel="preload" href="img/allenamento-macchinari-palestra-gorizia.jpeg" as="image" fetchpriority="high">
+<link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pt-sans-caption-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/restyle.css">
 </head>
 <body>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a href="index.html" class="brand">
+    <a href="/" class="brand">
       <img src="img/logo-header.jpg" alt="Logo A.S.D. Revolution Sport" width="44" height="44" class="brand-logo-img">
       <span class="brand-text">
         <strong>Revolution Sport</strong>
@@ -67,9 +71,9 @@
     <nav class="main-nav" id="mainNav">
       <a href="abbonati.html#servizi">Servizi</a>
       <a href="macchinari.html">Macchinari</a>
-      <a href="index.html#orari">Orari</a>
+      <a href="/#orari">Orari</a>
       <a href="aggiornamenti.html">Aggiornamenti</a>
-      <a href="abbonati.html" class="btn btn-primary btn-small">Iscriviti ora</a>
+      <a href="abbonati.html" class="btn btn-primary btn-small">Abbonamenti</a>
     </nav>
     <button type="button" class="nav-toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
       <span></span><span></span><span></span>
@@ -79,64 +83,121 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-media" id="heroSlider">
-    <div class="hero-slide hero-slide-1 is-active" aria-hidden="true"></div>
-    <div class="hero-slide hero-slide-2" aria-hidden="true"></div>
-    <div class="hero-slide hero-slide-3" aria-hidden="true"></div>
-  </div>
-  <div class="hero-slider-controls">
-    <button type="button" class="hero-arrow" id="heroPrev" aria-label="Foto precedente">←</button>
-    <div class="hero-dots" id="heroDots"></div>
-    <button type="button" class="hero-arrow" id="heroNext" aria-label="Foto successiva">→</button>
-  </div>
-
-  <div class="hero-content">
-    <span class="eyebrow">A.S.D. Revolution Sport</span>
-    <h1>Più di una <span>palestra</span></h1>
-    <div class="hero-actions">
-      <a href="abbonati.html" class="btn btn-primary">Abbonati ora</a>
-    </div>
-    <div class="hero-meta">
-      <span class="hero-status" id="gymStatus"><span class="dot"></span><span class="label">Verifica orari…</span></span>
+  <div class="hero-panel">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="hero-place">A Gorizia,</span>
+        <span class="hero-line">più di</span>
+        <span class="hero-line">una</span>
+        <span class="hero-line">palestra.</span>
+      </h1>
+      <div class="hero-actions">
+        <a href="abbonati.html" class="btn btn-primary">Abbonati ora</a>
+        <span class="hero-status" id="gymStatus"><span class="dot"></span><span class="label">Verifica orari…</span></span>
+      </div>
     </div>
   </div>
 
-  <span class="hero-address">📍 Via Brigata Casale, 32 — 34170 Gorizia (GO)</span>
+  <div class="hero-visual">
+    <div class="hero-media" id="heroSlider">
+      <div class="hero-slide hero-slide-1 is-active" aria-hidden="true"></div>
+      <div class="hero-slide hero-slide-2" aria-hidden="true"></div>
+      <div class="hero-slide hero-slide-3" aria-hidden="true"></div>
+    </div>
+    <div class="hero-slider-controls">
+      <button type="button" class="hero-arrow" id="heroPrev" aria-label="Foto precedente">←</button>
+      <div class="hero-dots" id="heroDots"></div>
+      <button type="button" class="hero-arrow" id="heroNext" aria-label="Foto successiva">→</button>
+    </div>
+  </div>
+</section>
 
-  <a href="#dove-siamo" class="scroll-hint">Scopri di più</a>
+<!-- ============ PREZZI IN BREVE ============ -->
+<section class="price-strip" aria-label="Prezzi in breve">
+  <div class="container price-strip-inner">
+    <dl class="price-list">
+      <div class="price-item">
+        <dt>Ingresso singolo</dt>
+        <dd><span class="price-num">5</span> €</dd>
+      </div>
+      <div class="price-item">
+        <dt>Abbonamento mensile</dt>
+        <dd><span class="price-num">45</span> €</dd>
+      </div>
+      <div class="price-item">
+        <dt>Abbonamento 12 mesi</dt>
+        <dd><span class="price-num">345</span> €</dd>
+      </div>
+    </dl>
+    <a href="abbonati.html" class="btn btn-dark">Confronta gli abbonamenti</a>
+  </div>
+</section>
+
+<!-- ============ COSA TROVI DENTRO ============ -->
+<section class="section inside-section">
+  <div class="container inside-grid">
+    <div class="inside-text">
+      <h2>La palestra</h2>
+      <p>Una sala pesi attrezzata, macchinari per ogni gruppo muscolare, una zona per il corpo libero e l'area cardio. Prima di iscriverti puoi guardare gli ambienti e l'elenco completo degli attrezzi.</p>
+      <ul class="inside-links">
+        <li><a href="foto.html">Guarda le foto della palestra</a></li>
+        <li><a href="macchinari.html">Elenco dei macchinari</a></li>
+      </ul>
+    </div>
+    <a class="inside-photo inside-photo-a" href="foto.html">
+      <img src="img/sala-pesi-gorizia.webp" alt="La sala pesi" width="1161" height="871" loading="lazy" decoding="async">
+      <span class="inside-caption">Sala pesi</span>
+    </a>
+    <a class="inside-photo inside-photo-b" href="macchinari.html">
+      <img src="img/corpo-libero-macchinari-gorizia.webp" alt="La zona corpo libero con i macchinari" width="1360" height="1020" loading="lazy" decoding="async">
+      <span class="inside-caption">Macchinari e corpo libero</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ PIÙ DI UNA PALESTRA ============ -->
+<section class="section community-section">
+  <div class="container community-grid">
+    <figure class="community-photo">
+      <img src="img/staff-revolution-sport-gorizia.jpeg" alt="Lo staff di Revolution Sport" width="1600" height="1066" loading="lazy" decoding="async">
+    </figure>
+    <div class="community-text">
+      <h2>Un'associazione sportiva, non una catena</h2>
+      <p>Revolution Sport è un'associazione sportiva dilettantistica di Gorizia. Ci si allena in un ambiente dove ci si conosce, con lo staff in sala e un'atmosfera da palestra di quartiere.</p>
+      <figure class="community-cat">
+        <span class="cat-thumb"><img src="img/reception-palestra-gorizia.jpeg" alt="Il gatto di casa sul bancone della reception" width="1200" height="1600" loading="lazy" decoding="async"></span>
+        <figcaption>Alla reception ti accoglie anche il gatto di casa.</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <!-- ============ DOVE SI TROVA ============ -->
-<section class="section" id="dove-siamo">
+<section class="section section-dark" id="dove-siamo">
   <div class="container">
     <div class="location-grid">
       <div class="location-info">
-        <span class="eyebrow">Dove si trova</span>
         <h2>Vieni ad allenarti da noi</h2>
         <p>Siamo facilmente raggiungibili da entrambi i lati del confine, con parcheggio nelle vicinanze.</p>
 
         <div class="info-row">
-          <span class="info-icon">📍</span>
           <div>
-            <h4>Indirizzo</h4>
-            <p>Via Brigata Casale, 32 — 34170 Gorizia (GO) — a pochi minuti dal confine con la Slovenia</p>
+            <h3>Indirizzo</h3>
+            <p>Via Brigata Casale, 32 — 34170 Gorizia (GO), a pochi minuti dal confine con la Slovenia</p>
           </div>
         </div>
         <div class="info-row info-row-last">
-          <span class="info-icon">📞</span>
           <div>
-            <h4>Contatti</h4>
-            <p><a href="tel:+393284790333">328 479 0333</a> · <a href="mailto:revolutionsportgo@gmail.com">revolutionsportgo@gmail.com</a></p>
+            <h3>Contatti</h3>
+            <p><a href="tel:+393284790333">328 479 0333</a><br><a href="mailto:revolutionsportgo@gmail.com">revolutionsportgo@gmail.com</a></p>
           </div>
         </div>
 
         <div id="orari" class="hours-wrap">
-          <details class="hours-accordion">
-            <summary class="hours-summary">
-              <span class="info-icon">🕒</span>
+          <div class="hours-accordion hours-static">
+            <div class="hours-summary">
               <span class="hours-today-text"><strong>Oggi</strong><span id="hoursToday">Caricamento…</span></span>
-              <span class="hours-chevron">▾</span>
-            </summary>
+            </div>
             <div class="hours-panel">
               <table class="hours-table">
                 <tbody id="hoursTableBody"></tbody>
@@ -145,13 +206,12 @@
                 <strong>Chiusure straordinarie:</strong> nessuna comunicazione al momento. Eventuali chiusure per festività verranno pubblicate in questa sezione.
               </div>
             </div>
-          </details>
+          </div>
         </div>
       </div>
 
       <div class="map-frame" id="mapFrame" data-map-src="https://www.google.com/maps?q=Via+Brigata+Casale,+32,+34170+Gorizia+GO&output=embed">
         <div class="map-consent" id="mapConsent">
-          <span class="map-consent-icon" aria-hidden="true">🗺️</span>
           <p>La mappa è fornita da Google: caricandola, il tuo indirizzo IP viene comunicato a Google. La carichiamo solo se sei d'accordo.</p>
           <button type="button" class="btn btn-primary btn-small" id="mapLoadBtn">Carica la mappa</button>
           <p class="map-consent-note">Siamo in Via Brigata Casale, 32 — Gorizia. <a href="privacy.html">Dettagli nella privacy policy</a>.</p>
@@ -161,60 +221,10 @@
   </div>
 </section>
 
-<!-- ============ ESPLORA LA PALESTRA ============ -->
-<section class="section section-alt">
-  <div class="container">
-    <div class="section-head center">
-      <span class="eyebrow">Esplora la palestra</span>
-      <h2>Dai un'occhiata dentro Revolution Sport</h2>
-    </div>
-    <div class="explore-grid">
-      <a class="explore-card" href="foto.html">
-        <div class="card-bg bg-photos" aria-hidden="true"></div>
-        <div class="card-body">
-          <span class="tag">Galleria</span>
-          <h3>Foto della palestra</h3>
-          <p>Uno sguardo agli ambienti: sala pesi, sala cardio, spogliatoi e area corsi.</p>
-          <span class="btn btn-light">Guarda le foto</span>
-        </div>
-      </a>
-      <a class="explore-card" href="macchinari.html">
-        <div class="card-bg bg-machines" aria-hidden="true"></div>
-        <div class="card-body">
-          <span class="tag">Attrezzatura</span>
-          <h3>I nostri macchinari</h3>
-          <p>L'elenco completo degli attrezzi, filtrabile per gruppo muscolare.</p>
-          <span class="btn btn-light">Vedi i macchinari</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SOCIAL ============ -->
-<section class="section section-alt social-section">
-  <div class="container">
-    <span class="eyebrow">Seguici</span>
-    <h2>Resta aggiornato sui social</h2>
-    <p class="social-intro">Foto, novità e aggiornamenti su corsi ed eventi: seguici su Facebook e Instagram.</p>
-    <div class="social-links">
-      <a class="social-btn facebook" href="https://www.facebook.com/revolutionsport2016ASD/?locale=it_IT" target="_blank" rel="noopener">
-        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.2c0-.87.24-1.46 1.5-1.46H16.5V4.1C16.2 4.06 15.2 4 14 4c-2.4 0-4 1.46-4 4.15V10.5H7.5v3H10V21h3.5z"/></svg>
-        Facebook
-      </a>
-      <a class="social-btn instagram" href="https://www.instagram.com/revolution_sport_gorizia/?hl=it" target="_blank" rel="noopener">
-        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.78.22 2.41.46.65.25 1.2.6 1.75 1.15.55.55.9 1.1 1.15 1.75.24.63.41 1.35.46 2.41.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.78-.46 2.41-.25.65-.6 1.2-1.15 1.75-.55.55-1.1.9-1.75 1.15-.63.24-1.35.41-2.41.46-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.78-.22-2.41-.46a4.95 4.95 0 0 1-1.75-1.15 4.95 4.95 0 0 1-1.15-1.75c-.24-.63-.41-1.35-.46-2.41C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.78.46-2.41.25-.65.6-1.2 1.15-1.75A4.95 4.95 0 0 1 5.42 2.57c.63-.24 1.35-.41 2.41-.46C8.89 2.01 9.25 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 8.75a3.25 3.25 0 0 1 0 6.5zm5.4-8.7a1.17 1.17 0 1 1-2.34 0 1.17 1.17 0 0 1 2.34 0z"/></svg>
-        Instagram
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- ============ RECENSIONI ============ -->
 <section class="section" id="recensioni">
   <div class="container review-carousel">
     <div class="section-head center tight">
-      <span class="eyebrow">Recensioni</span>
       <h2>Cosa dicono di noi</h2>
     </div>
     <span class="google-badge">
@@ -240,8 +250,17 @@
       <span class="brand-text"><strong>Revolution Sport</strong></span>
       <p>Sala pesi, macchinari, sala cardio e corsi. Tra Italia e Slovenia, più di una palestra.</p>
       <div class="footer-social">
-        <a href="https://www.facebook.com/revolutionsport2016ASD/?locale=it_IT" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-        <a href="https://www.instagram.com/revolution_sport_gorizia/?hl=it" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+        <span class="footer-social-label">Seguici</span>
+        <div class="footer-social-links">
+          <a class="social-btn facebook" href="https://www.facebook.com/revolutionsport2016ASD/?locale=it_IT" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.2c0-.87.24-1.46 1.5-1.46H16.5V4.1C16.2 4.06 15.2 4 14 4c-2.4 0-4 1.46-4 4.15V10.5H7.5v3H10V21h3.5z"/></svg>
+          Facebook
+          </a>
+          <a class="social-btn instagram" href="https://www.instagram.com/revolution_sport_gorizia/?hl=it" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.78.22 2.41.46.65.25 1.2.6 1.75 1.15.55.55.9 1.1 1.15 1.75.24.63.41 1.35.46 2.41.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.78-.46 2.41-.25.65-.6 1.2-1.15 1.75-.55.55-1.1.9-1.75 1.15-.63.24-1.35.41-2.41.46-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.78-.22-2.41-.46a4.95 4.95 0 0 1-1.75-1.15 4.95 4.95 0 0 1-1.15-1.75c-.24-.63-.41-1.35-.46-2.41C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.78.46-2.41.25-.65.6-1.2 1.15-1.75A4.95 4.95 0 0 1 5.42 2.57c.63-.24 1.35-.41 2.41-.46C8.89 2.01 9.25 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 8.75a3.25 3.25 0 0 1 0 6.5zm5.4-8.7a1.17 1.17 0 1 1-2.34 0 1.17 1.17 0 0 1 2.34 0z"/></svg>
+          Instagram
+          </a>
+        </div>
       </div>
     </div>
     <div class="footer-col">

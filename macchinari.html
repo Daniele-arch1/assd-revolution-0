@@ -7,26 +7,29 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Macchinari e attrezzi — Revolution Sport Gorizia</title>
-<meta name="description" content="L'elenco completo dei macchinari di A.S.D. Revolution Sport, filtrabile per gruppo muscolare: braccia, gambe, petto, schiena.">
+<meta name="description" content="L'elenco completo dei macchinari di A.S.D. Revolution Sport, diviso per gruppo muscolare: braccia, gambe, petto, schiena.">
 <link rel="icon" type="image/png" sizes="96x96" href="img/favicon.png">
 <link rel="canonical" href="https://www.asdrevolutionsport.it/macchinari.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="A.S.D. Revolution Sport">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Macchinari e attrezzi — Revolution Sport Gorizia">
-<meta property="og:description" content="L'elenco completo dei macchinari di A.S.D. Revolution Sport, filtrabile per gruppo muscolare: braccia, gambe, petto, schiena.">
+<meta property="og:description" content="L'elenco completo dei macchinari di A.S.D. Revolution Sport, diviso per gruppo muscolare: braccia, gambe, petto, schiena.">
 <meta property="og:url" content="https://www.asdrevolutionsport.it/macchinari.html">
-<meta property="og:image" content="https://www.asdrevolutionsport.it/img/hero%20scorrimento%201.jpeg">
+<meta property="og:image" content="https://www.asdrevolutionsport.it/img/allenamento-macchinari-palestra-gorizia.jpeg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1066">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pt-sans-caption-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/restyle.css">
 </head>
 <body>
 
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a href="index.html" class="brand">
+    <a href="/" class="brand">
       <img src="img/logo-header.jpg" alt="Logo A.S.D. Revolution Sport" width="44" height="44" class="brand-logo-img">
       <span class="brand-text">
         <strong>Revolution Sport</strong>
@@ -36,9 +39,9 @@
     <nav class="main-nav" id="mainNav">
       <a href="abbonati.html#servizi">Servizi</a>
       <a href="macchinari.html">Macchinari</a>
-      <a href="index.html#orari">Orari</a>
+      <a href="/#orari">Orari</a>
       <a href="aggiornamenti.html">Aggiornamenti</a>
-      <a href="abbonati.html" class="btn btn-primary btn-small">Iscriviti ora</a>
+      <a href="abbonati.html" class="btn btn-primary btn-small">Abbonamenti</a>
     </nav>
     <button type="button" class="nav-toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false" aria-controls="mainNav">
       <span></span><span></span><span></span>
@@ -48,35 +51,31 @@
 
 <section class="page-banner">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">Home</a> / Macchinari</div>
+    <div class="breadcrumb"><a href="/">Home</a> / Macchinari</div>
     <h1>I nostri macchinari</h1>
-    <p>Filtra per gruppo muscolare per trovare subito l'attrezzo che cerchi.</p>
+    <p>Apri una categoria e tocca un macchinario per saperne di più.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="machine-banner">
-      <img src="img/zona corpo libero e macchinari.webp" alt="Zona corpo libero e macchinari della palestra" width="1360" height="1020" decoding="async">
+      <img src="img/corpo-libero-macchinari-gorizia.webp" alt="Zona corpo libero e macchinari della palestra" width="1360" height="1020" decoding="async">
     </div>
-    <div class="filter-bar">
-      <button type="button" class="filter-btn is-active" data-filter="tutti">Tutti</button>
-      <button type="button" class="filter-btn" data-filter="braccia">Braccia</button>
-      <button type="button" class="filter-btn" data-filter="gambe">Gambe</button>
-      <button type="button" class="filter-btn" data-filter="petto">Petto</button>
-      <button type="button" class="filter-btn" data-filter="schiena">Schiena</button>
-      <button type="button" class="filter-btn" data-filter="addominali">Addominali</button>
-      <button type="button" class="filter-btn" data-filter="cardio">Cardio</button>
-      <button type="button" class="filter-btn" data-filter="corpo-libero">Corpo libero</button>
-    </div>
+    <!-- L'elenco a categorie lo costruisce js/main.js leggendo le schede qui sotto:
+         per aggiungere un macchinario basta aggiungere una scheda alla griglia. -->
+    <div class="machine-catalog" id="machineCatalog"></div>
+    <p class="machine-note">Indicazioni generali: se un attrezzo ti &egrave; nuovo, chiedi prima agli istruttori in sala.</p>
 
-    <div class="machine-grid">
+    <div class="machine-grid" id="machineGrid">
       <!-- Braccia -->
       <div class="machine-card" data-category="braccia">
         <div class="machine-info">
           <span class="cat-tag">Braccia</span>
           <h3>Cavo tricipiti</h3>
           <p>Estensioni ai cavi per rinforzare i tricipiti in sicurezza.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Tricipiti</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Gomiti fermi vicino ai fianchi: distendi le braccia verso il basso e risali lentamente.</p>
         </div>
       </div>
       <div class="machine-card" data-category="braccia">
@@ -84,6 +83,8 @@
           <span class="cat-tag">Braccia</span>
           <h3>Panca Scott</h3>
           <p>Curl guidato per isolare il bicipite riducendo lo sforzo sulla schiena.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Bicipiti e muscoli dell'avambraccio</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Appoggia bene il braccio sul cuscino, fletti il gomito e scendi controllando, senza scatti.</p>
         </div>
       </div>
       <div class="machine-card" data-category="braccia petto schiena">
@@ -91,6 +92,8 @@
           <span class="cat-tag">Braccia · Petto · Schiena</span>
           <h3>Manubri</h3>
           <p>Manubri di vari pesi per esercizi liberi su braccia, petto e schiena.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Variano con l'esercizio: bicipiti, spalle, petto, dorsali</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Parti con un peso leggero per imparare il movimento e riponi i manubri al loro posto.</p>
         </div>
       </div>
       <div class="machine-card" data-category="braccia petto schiena">
@@ -98,6 +101,8 @@
           <span class="cat-tag">Braccia · Petto · Schiena</span>
           <h3>Cavi</h3>
           <p>Stazione a cavi multifunzione per braccia, petto e schiena.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Variano con l'esercizio e l'altezza delle carrucole: petto, dorsali, braccia</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Regola l'altezza e il peso prima di iniziare e tieni il busto stabile.</p>
         </div>
       </div>
       <div class="machine-card" data-category="braccia">
@@ -105,6 +110,8 @@
           <span class="cat-tag">Braccia</span>
           <h3>Pressa per spalle</h3>
           <p>Spinta verticale per allenare le spalle in sicurezza.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Deltoidi e tricipiti</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Regola il sedile con le impugnature all'altezza delle spalle, spingi in alto senza inarcare la schiena.</p>
         </div>
       </div>
 
@@ -114,6 +121,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Leg press</h3>
           <p>Allenamento completo di quadricipiti e glutei in totale sicurezza.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Quadricipiti, glutei e femorali</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Schiena e bacino aderenti allo schienale, spingi con tutto il piede senza bloccare le ginocchia.</p>
         </div>
       </div>
       <div class="machine-card" data-category="gambe">
@@ -121,6 +130,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Leg extension</h3>
           <p>Estensione della gamba per isolare i quadricipiti.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Quadricipiti</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Allinea il ginocchio al perno della macchina, distendi la gamba e torna gi&ugrave; lentamente.</p>
         </div>
       </div>
       <div class="machine-card" data-category="gambe">
@@ -128,6 +139,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Leg curl</h3>
           <p>Flessione della gamba per rinforzare i femorali.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Femorali</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Posiziona il rullo sopra le caviglie e fletti le gambe senza sollevare il bacino.</p>
         </div>
       </div>
       <div class="machine-card" data-category="gambe">
@@ -135,6 +148,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Abductor machine</h3>
           <p>Isola e rinforza i muscoli abduttori delle gambe.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Medio e piccolo gluteo</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Da seduto, apri le gambe contro i cuscinetti e richiudile controllando il peso.</p>
         </div>
       </div>
       <div class="machine-card" data-category="gambe">
@@ -142,6 +157,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Hip thrust</h3>
           <p>Spinta d'anca guidata per allenare i glutei.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Glutei e femorali</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Schiena alta in appoggio, spingi con i talloni fino ad allineare busto e cosce.</p>
         </div>
       </div>
       <div class="machine-card" data-category="gambe">
@@ -149,6 +166,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Standing leg curl</h3>
           <p>Flessione della gamba in piedi per isolare i femorali.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Femorali, una gamba alla volta</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> In piedi con il busto fermo, porta il tallone verso il gluteo e riscendi piano.</p>
         </div>
       </div>
       <div class="machine-card" data-category="gambe">
@@ -156,6 +175,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Squat rack</h3>
           <p>Rack per squat libero con barra e bilanciere.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Quadricipiti, glutei, femorali e tronco</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Regola ganci e barre di sicurezza prima di caricare il bilanciere; scendi con la schiena neutra.</p>
         </div>
       </div>
       <div class="machine-card" data-category="gambe">
@@ -163,6 +184,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Pressa 45 gradi</h3>
           <p>Pressa inclinata a 45° per gambe e glutei.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Quadricipiti, glutei e femorali</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Piedi alla larghezza delle spalle sulla pedana, scendi finch&eacute; il bacino resta appoggiato.</p>
         </div>
       </div>
       <div class="machine-card" data-category="gambe">
@@ -170,6 +193,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Macchina per squat</h3>
           <p>Squat guidato su binario per la massima sicurezza.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Quadricipiti e glutei</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Posiziona le spalle sotto gli appoggi, sblocca il fermo e piega le gambe seguendo il binario.</p>
         </div>
       </div>
 
@@ -178,6 +203,8 @@
           <span class="cat-tag">Gambe</span>
           <h3>Hack squat</h3>
           <p>Squat guidato su slitta inclinata per quadricipiti e glutei, con schiena appoggiata per la massima stabilità.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Quadricipiti e glutei</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Schiena e spalle contro gli appoggi, scendi lentamente e spingi con tutto il piede.</p>
         </div>
       </div>
 
@@ -187,6 +214,8 @@
           <span class="cat-tag">Petto</span>
           <h3>Panca piana</h3>
           <p>Il classico esercizio per lo sviluppo del pettorale.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Pettorali, tricipiti e parte anteriore delle spalle</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Piedi a terra e scapole addotte; con carichi impegnativi fatti assistere.</p>
         </div>
       </div>
       <div class="machine-card" data-category="petto">
@@ -194,6 +223,8 @@
           <span class="cat-tag">Petto</span>
           <h3>Chest press</h3>
           <p>Spinta guidata per allenare il petto senza sollecitare le spalle.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Pettorali, tricipiti e parte anteriore delle spalle</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Regola il sedile con le impugnature a met&agrave; petto e spingi senza staccare le spalle dallo schienale.</p>
         </div>
       </div>
       <div class="machine-card" data-category="petto">
@@ -201,6 +232,8 @@
           <span class="cat-tag">Petto</span>
           <h3>Croci ai cavi</h3>
           <p>Movimento di apertura per rifinire e definire il pettorale.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Pettorali</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Con i gomiti leggermente flessi, avvicina le mani davanti al petto e riapri con controllo.</p>
         </div>
       </div>
       <div class="machine-card" data-category="petto">
@@ -208,6 +241,8 @@
           <span class="cat-tag">Petto</span>
           <h3>Chest press inclinata</h3>
           <p>Spinta inclinata per lavorare sulla parte alta del pettorale.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Parte alta del petto, spalle e tricipiti</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Regola il sedile, tieni la schiena aderente e spingi in avanti e verso l'alto.</p>
         </div>
       </div>
 
@@ -217,6 +252,8 @@
           <span class="cat-tag">Schiena</span>
           <h3>Lat machine</h3>
           <p>Trazioni al petto per allenare il gran dorsale.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Gran dorsale e bicipiti</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Blocca le cosce sotto i rulli e tira la barra verso la parte alta del petto, non dietro la nuca.</p>
         </div>
       </div>
       <div class="machine-card" data-category="schiena">
@@ -224,6 +261,8 @@
           <span class="cat-tag">Schiena</span>
           <h3>Rematore</h3>
           <p>Tirata orizzontale per rinforzare la schiena e migliorare la postura.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Dorsali, romboidi, trapezio e bicipiti</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Petto fermo, tira le impugnature verso il busto avvicinando le scapole.</p>
         </div>
       </div>
       <div class="machine-card" data-category="schiena">
@@ -231,6 +270,8 @@
           <span class="cat-tag">Schiena</span>
           <h3>Pulley basso</h3>
           <p>Tirata al cavo basso per lavorare su dorsali e trapezio.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Dorsali, trapezio e bicipiti</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Siediti con le ginocchia leggermente flesse e tira verso l'addome senza dondolare il busto.</p>
         </div>
       </div>
       <div class="machine-card" data-category="schiena">
@@ -238,6 +279,8 @@
           <span class="cat-tag">Schiena</span>
           <h3>Macchina per trazioni</h3>
           <p>Trazioni assistite per allenare la schiena in modo progressivo.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Gran dorsale e bicipiti</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Imposta il contrappeso: pi&ugrave; &egrave; alto, pi&ugrave; ti aiuta. Sali e scendi in modo controllato.</p>
         </div>
       </div>
       <div class="machine-card" data-category="schiena">
@@ -245,6 +288,8 @@
           <span class="cat-tag">Schiena</span>
           <h3>Panca romana</h3>
           <p>Estensioni lombari per rinforzare la parte bassa della schiena.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Lombari, glutei e femorali</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Regola l'appoggio sotto le anche, scendi con la schiena dritta e risali fino alla linea del corpo.</p>
         </div>
       </div>
 
@@ -254,6 +299,8 @@
           <span class="cat-tag">Cardio</span>
           <h3>Tapis roulant</h3>
           <p>Corsa e camminata con inclinazione regolabile per il lavoro aerobico.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Gambe e sistema cardiovascolare</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Inizia camminando, aumenta gradualmente e usa il fermo di sicurezza.</p>
         </div>
       </div>
       <div class="machine-card" data-category="cardio">
@@ -261,6 +308,8 @@
           <span class="cat-tag">Cardio</span>
           <h3>Cyclette</h3>
           <p>Allenamento cardiovascolare a basso impatto sulle articolazioni.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Gambe e sistema cardiovascolare</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Regola la sella: con il pedale in basso il ginocchio resta leggermente flesso.</p>
         </div>
       </div>
       <div class="machine-card" data-category="cardio">
@@ -268,6 +317,17 @@
           <span class="cat-tag">Cardio</span>
           <h3>Ellittica</h3>
           <p>Allenamento cardio a basso impatto che coinvolge braccia e gambe insieme.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Gambe, glutei, braccia e sistema cardiovascolare</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Appoggia tutto il piede sulle pedane e muovi braccia e gambe in modo fluido.</p>
+        </div>
+      </div>
+      <div class="machine-card" data-category="cardio">
+        <div class="machine-info">
+          <span class="cat-tag">Cardio</span>
+          <h3>Sacco da boxe</h3>
+          <p>Sacco pesante per colpi con guantoni: allena resistenza, coordinazione e forza delle braccia.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Spalle, braccia, tronco e sistema cardiovascolare</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Indossa fasce o guantoni, tieni il polso allineato e riscaldati prima di colpire.</p>
         </div>
       </div>
 
@@ -277,6 +337,8 @@
           <span class="cat-tag">Corpo libero</span>
           <h3>Sbarra per trazioni</h3>
           <p>Trazioni a corpo libero per dorsali, bicipiti e presa.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Dorsali, bicipiti e presa</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Parti a braccia distese e porta il mento sopra la sbarra senza slanci.</p>
         </div>
       </div>
       <div class="machine-card" data-category="corpo-libero">
@@ -284,6 +346,8 @@
           <span class="cat-tag">Corpo libero</span>
           <h3>Parallele</h3>
           <p>Dip a corpo libero per petto, tricipiti e spalle.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Petto, tricipiti e spalle</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Braccia tese in partenza, scendi solo fin dove le spalle restano comode.</p>
         </div>
       </div>
       <div class="machine-card" data-category="corpo-libero">
@@ -291,6 +355,8 @@
           <span class="cat-tag">Corpo libero</span>
           <h3>Area functional</h3>
           <p>Spazio libero con tappetini per esercizi a corpo libero e mobilità.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Tutto il corpo, secondo l'esercizio</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Libera lo spazio intorno a te e rimetti a posto tappetini e attrezzi dopo l'uso.</p>
         </div>
       </div>
 
@@ -300,6 +366,8 @@
           <span class="cat-tag">Addominali</span>
           <h3>Seated abdominal crunch</h3>
           <p>Crunch guidato da seduti per allenare gli addominali.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Addominali</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Regola il sedile, fletti il busto espirando senza tirare con le braccia.</p>
         </div>
       </div>
       <div class="machine-card" data-category="addominali">
@@ -307,6 +375,8 @@
           <span class="cat-tag">Addominali</span>
           <h3>Panca per addominali</h3>
           <p>Panca inclinata per crunch e sit-up.</p>
+          <p class="machine-muscles"><strong>Muscoli coinvolti:</strong> Addominali e flessori dell'anca</p>
+          <p class="machine-howto"><strong>Come si usa:</strong> Blocca i piedi, sali senza tirare il collo e scendi lentamente.</p>
         </div>
       </div>
     </div>
@@ -319,8 +389,17 @@
       <span class="brand-text"><strong>Revolution Sport</strong></span>
       <p>Sala pesi, macchinari, sala cardio e corsi. Tra Italia e Slovenia, più di una palestra.</p>
       <div class="footer-social">
-        <a href="https://www.facebook.com/revolutionsport2016ASD/?locale=it_IT" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-        <a href="https://www.instagram.com/revolution_sport_gorizia/?hl=it" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+        <span class="footer-social-label">Seguici</span>
+        <div class="footer-social-links">
+          <a class="social-btn facebook" href="https://www.facebook.com/revolutionsport2016ASD/?locale=it_IT" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.2c0-.87.24-1.46 1.5-1.46H16.5V4.1C16.2 4.06 15.2 4 14 4c-2.4 0-4 1.46-4 4.15V10.5H7.5v3H10V21h3.5z"/></svg>
+          Facebook
+          </a>
+          <a class="social-btn instagram" href="https://www.instagram.com/revolution_sport_gorizia/?hl=it" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.78.22 2.41.46.65.25 1.2.6 1.75 1.15.55.55.9 1.1 1.15 1.75.24.63.41 1.35.46 2.41.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.78-.46 2.41-.25.65-.6 1.2-1.15 1.75-.55.55-1.1.9-1.75 1.15-.63.24-1.35.41-2.41.46-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.78-.22-2.41-.46a4.95 4.95 0 0 1-1.75-1.15 4.95 4.95 0 0 1-1.15-1.75c-.24-.63-.41-1.35-.46-2.41C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.78.46-2.41.25-.65.6-1.2 1.15-1.75A4.95 4.95 0 0 1 5.42 2.57c.63-.24 1.35-.41 2.41-.46C8.89 2.01 9.25 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.25A3.25 3.25 0 1 1 12 8.75a3.25 3.25 0 0 1 0 6.5zm5.4-8.7a1.17 1.17 0 1 1-2.34 0 1.17 1.17 0 0 1 2.34 0z"/></svg>
+          Instagram
+          </a>
+        </div>
       </div>
     </div>
     <div class="footer-col">

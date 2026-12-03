@@ -5,7 +5,7 @@ Landing page e sito informativo per la palestra A.S.D. Revolution Sport (Gorizia
 ## Come aprirlo
 
 **Opzione 1 — doppio click**
-Apri `index.html` col doppio click: funziona da subito (navigazione, filtri, carosello). Solo la mappa richiede una connessione internet per caricarsi.
+Apri `index.html` col doppio click: funziona quasi tutto (filtri, carosello), ma i link alla home puntano a `/` e funzionano solo con un server (opzione 2) o sul sito pubblicato. Solo la mappa richiede una connessione internet per caricarsi.
 
 **Opzione 2 — server locale (consigliata durante lo sviluppo)**
 ```bash

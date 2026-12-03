@@ -77,6 +77,158 @@
     window.addEventListener("resize", applyAccordionState);
   }
 
+  /* ---------- Riga servizi a scorrimento continuo (abbonati.html) ---------- */
+  var scrollRow = document.querySelector("[data-scroll-row]");
+  if (scrollRow) {
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var originals = Array.prototype.slice.call(scrollRow.children);
+    // una seconda copia delle card rende il giro senza fine
+    originals.forEach(function (card) {
+      var copy = card.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      scrollRow.appendChild(copy);
+    });
+
+    var SPEED = 35; // pixel al secondo
+    var position = 0;
+    var lastTime = null;
+    var hovering = false;
+    var touching = false;
+    var dragging = false;
+    var resumeAt = 0;
+    var dragX = 0;
+
+    var loopWidth = function () {
+      return scrollRow.children[originals.length].offsetLeft - originals[0].offsetLeft;
+    };
+    var holdFor = function (ms) { resumeAt = performance.now() + ms; };
+
+    /* Pulsanti avanti/indietro: saltano tante schede quante se ne vedono
+       (3 su desktop, 2 su tablet, 1 su telefono, come deciso dal CSS) */
+    var animating = false;
+    var targetLeft = 0;
+    var frame = null;
+
+    var cardStep = function () {
+      return originals[1].offsetLeft - originals[0].offsetLeft;
+    };
+
+    var stopAnimation = function () {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      animating = false;
+    };
+
+    var move = function (direction) {
+      var unit = cardStep();
+      var width = loopWidth();
+      var gap = unit - originals[0].offsetWidth;
+      var visible = Math.max(1, Math.round((scrollRow.clientWidth + gap) / unit));
+      var from = scrollRow.scrollLeft;
+      // con clic ravvicinati si riparte dalla destinazione precedente
+      var base = animating ? targetLeft : from;
+      stopAnimation();
+
+      // prima si rientra nel primo giro, poi si calcola la destinazione
+      if (from >= width) { from -= width; base -= width; }
+      var target = (Math.round(base / unit) + direction * visible) * unit;
+      if (target < 0) { from += width; target += width; }
+
+      targetLeft = target;
+      animating = true;
+      holdFor(6000);
+      scrollRow.scrollLeft = from;
+
+      var start = null;
+      var glide = function (now) {
+        if (start === null) start = now;
+        var progress = reducedMotion ? 1 : Math.min((now - start) / 450, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        scrollRow.scrollLeft = from + (target - from) * eased;
+        if (progress < 1) {
+          frame = requestAnimationFrame(glide);
+          return;
+        }
+        frame = null;
+        animating = false;
+        if (scrollRow.scrollLeft >= width) scrollRow.scrollLeft -= width;
+      };
+      frame = requestAnimationFrame(glide);
+    };
+
+    var controls = document.createElement("div");
+    controls.className = "services-controls";
+    [[-1, "\u2039", "Servizi precedenti"], [1, "\u203a", "Servizi successivi"]].forEach(function (def) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = def[1];
+      button.setAttribute("aria-label", def[2]);
+      button.addEventListener("click", function () { move(def[0]); });
+      controls.appendChild(button);
+    });
+    scrollRow.insertAdjacentElement("afterend", controls);
+    scrollRow.classList.add("has-controls");
+
+    var tick = function (now) {
+      var elapsed = lastTime === null ? 0 : Math.min(now - lastTime, 100);
+      lastTime = now;
+      var paused = animating || hovering || touching || dragging || now < resumeAt ||
+        scrollRow.matches(":focus-visible");
+      if (paused) {
+        position = scrollRow.scrollLeft;
+      } else {
+        // la posizione si accumula a parte: scrollLeft arrotonda i decimali
+        position = (position + SPEED * elapsed / 1000) % loopWidth();
+        scrollRow.scrollLeft = position;
+      }
+      requestAnimationFrame(tick);
+    };
+
+    // scorrendo a mano oltre un giro (in avanti o all'indietro) si rientra senza stacchi
+    scrollRow.addEventListener("scroll", function () {
+      if (animating) return;
+      var width = loopWidth();
+      var byHand = touching || dragging || performance.now() < resumeAt;
+      if (scrollRow.scrollLeft >= width) scrollRow.scrollLeft -= width;
+      else if (scrollRow.scrollLeft <= 0 && byHand) scrollRow.scrollLeft += width;
+    }, { passive: true });
+
+    scrollRow.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovering = true; });
+    scrollRow.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hovering = false; });
+    scrollRow.addEventListener("wheel", function () { holdFor(2000); }, { passive: true });
+
+    scrollRow.addEventListener("touchstart", function () { stopAnimation(); touching = true; }, { passive: true });
+    var endTouch = function () { touching = false; holdFor(2000); };
+    scrollRow.addEventListener("touchend", endTouch, { passive: true });
+    scrollRow.addEventListener("touchcancel", endTouch, { passive: true });
+
+    // trascinamento con il mouse (il dito usa lo scorrimento nativo)
+    scrollRow.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      stopAnimation();
+      dragging = true;
+      dragX = e.clientX;
+      scrollRow.classList.add("is-dragging");
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!dragging) return;
+      var delta = dragX - e.clientX;
+      dragX = e.clientX;
+      if (scrollRow.scrollLeft + delta <= 0) delta += loopWidth();
+      scrollRow.scrollLeft += delta;
+    });
+    window.addEventListener("mouseup", function () {
+      if (!dragging) return;
+      dragging = false;
+      scrollRow.classList.remove("is-dragging");
+      holdFor(2000);
+    });
+
+    // chi ha ridotto le animazioni usa solo i pulsanti o lo scorrimento a mano
+    if (!reducedMotion) requestAnimationFrame(tick);
+  }
+
   /* ---------- Hero slider (scorrimento immagini) ---------- */
   var heroSlides = document.querySelectorAll(".hero-slide");
   if (heroSlides.length > 1) {
@@ -247,25 +399,65 @@
     }
   }
 
-  /* ---------- Filtro macchinari ---------- */
-  var filterBar = document.querySelector(".filter-bar");
-  if (filterBar) {
-    var filterButtons = filterBar.querySelectorAll(".filter-btn");
-    var machineCards = document.querySelectorAll(".machine-card");
+  /* ---------- Elenco macchinari a categorie (macchinari.html) ---------- */
+  var catalog = document.getElementById("machineCatalog");
+  var machineGrid = document.getElementById("machineGrid");
+  if (catalog && machineGrid) {
+    var CATEGORIES = [
+      ["tutti", "Tutti i macchinari"],
+      ["braccia", "Braccia"],
+      ["gambe", "Gambe"],
+      ["petto", "Petto"],
+      ["schiena", "Schiena"],
+      ["addominali", "Addominali"],
+      ["cardio", "Cardio"],
+      ["corpo-libero", "Corpo libero"]
+    ];
+    var machineCards = Array.prototype.slice.call(machineGrid.querySelectorAll(".machine-card"));
 
-    filterButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        filterButtons.forEach(function (b) { b.classList.remove("is-active"); });
-        btn.classList.add("is-active");
-        var filter = btn.getAttribute("data-filter");
+    var make = function (tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    };
 
-        machineCards.forEach(function (card) {
-          var cats = (card.getAttribute("data-category") || "").split(" ");
-          var show = filter === "tutti" || cats.indexOf(filter) !== -1;
-          card.classList.toggle("is-hidden", !show);
-        });
+    var machineItem = function (card) {
+      var item = make("details", "machine-item");
+      item.appendChild(make("summary", "", card.querySelector("h3").textContent));
+      var body = make("div", "machine-detail");
+      // tutti i paragrafi della scheda: descrizione, muscoli coinvolti, come si usa
+      card.querySelectorAll("p").forEach(function (p) { body.appendChild(p.cloneNode(true)); });
+      body.appendChild(make("span", "cat-tag", card.querySelector(".cat-tag").textContent));
+      item.appendChild(body);
+      return item;
+    };
+
+    CATEGORIES.forEach(function (category) {
+      var matches = machineCards.filter(function (card) {
+        return category[0] === "tutti" ||
+          (card.getAttribute("data-category") || "").split(" ").indexOf(category[0]) !== -1;
       });
+      if (!matches.length) return;
+      if (category[0] === "tutti") {
+        matches.sort(function (a, b) {
+          return a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent, "it");
+        });
+      }
+
+      var group = make("details", "machine-category");
+      var summary = make("summary", "");
+      summary.appendChild(make("span", "machine-category-name", category[1]));
+      group.appendChild(summary);
+
+      var list = make("div", "machine-list");
+      matches.forEach(function (card) { list.appendChild(machineItem(card)); });
+      group.appendChild(list);
+      catalog.appendChild(group);
     });
+
+    // senza JavaScript restano visibili le schede; con JavaScript le sostituisce l'elenco
+    machineGrid.hidden = true;
   }
 
   /* ---------- Carosello recensioni ----------
