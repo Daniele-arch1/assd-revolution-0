@@ -28,7 +28,7 @@ Sito statico, nessuna build richiesta: apri `index.html` col doppio click o serv
 - Macchinari: aggiunto "Sacco da boxe" (Cardio); filtri e frecce recensioni con colori espliciti (prima bianco su bianco).
 - Link interni alla home (logo, "Home /", "Orari") ora puntano a `/` e `/#orari` invece di `index.html`, così Google riceve un solo indirizzo per la home. Conseguenza: aprendo i file col doppio click questi link non funzionano più; usare `serve.ps1`.
 - Immagini rinominate senza spazi (es. `sala-pesi-gorizia.webp`), sitemap con data 2026-11-09.
-- Punti SEO ancora aperti: foto JPEG da convertire/ridimensionare, H2 mancanti in foto/macchinari, descrizione di foto.html da correggere, dati strutturati con prezzi, pagina Aggiornamenti vuota, profilo Google dell'attività.
+- Punti SEO: chiusi il 04/12/2026 (vedi "SEO 04/12/2026" sotto), tranne la pagina Aggiornamenti senza contenuti e il profilo Google dell'attività.
 
 ## Restyling (09/11/2026) — in prova
 - Copia completa della versione precedente in `_backup-pre-restyling-2026-11-09/` (non viene pubblicata: GitHub Pages ignora le cartelle che iniziano con `_`). Il file `_tmp-home-middle.html` lì dentro è uno scarto e si può cancellare.
@@ -112,6 +112,16 @@ Per un sito solo informativo, senza login né moduli, il rischio concreto è bas
 - **Recensioni e rotella del mouse**: tolto `overscroll-behavior-y: contain` dalle card, che bloccava lo scroll della pagina con il mouse. Card alte 420px (520px su mobile); lo scroll interno si attiva solo se il testo sfora più del padding inferiore, e `justify-content: safe center` evita che un testo molto lungo venga tagliato in alto.
 - **Pallini dei caroselli**: area tocco 24×24px (vedi Note tecniche).
 - **Nota sull'anteprima locale**: la console mostra un 404 su `/favicon.ico`. È una richiesta automatica del browser alla radice del server locale ed è innocua: la favicon vera (`img/favicon.png`) viene caricata correttamente.
+
+## SEO 04/12/2026
+- **Foto in WebP**: tutte le foto del sito ora sono WebP, ciascuna in due misure: piena (`nome.webp`, 1200–1600px) e leggera per telefono (`nome-800.webp`, 800px di larghezza, 600px per la foto verticale della reception). Le `<img>` hanno `srcset`/`sizes`, così il browser sceglie da solo la misura giusta; l'hero in home usa le versioni `-800` sotto i 760px (media query in `css/style.css`) e il preload della prima foto ha due righe con `media`. Risparmio circa 40–60% a foto su computer, 70–80% su telefono. Per aggiungere una foto nuova: creare entrambe le versioni e copiare lo schema di una `<img>` esistente.
+- **JPEG rimasti**: `allenamento-macchinari-palestra-gorizia.jpeg` resta pubblicato perché è l'immagine di anteprima (`og:image`, JSON-LD) per WhatsApp/Facebook/Google, che non sempre leggono WebP. Gli altri JPEG, gli screenshot di Chrome e i duplicati con spazi nel nome non sono usati: restano nel repository ma sono esclusi dalla pubblicazione in `_config.yml`.
+- **Titoli H2**: aggiunti in `foto.html` ("Gli ambienti della palestra", con una riga di testo) e in `macchinari.html` ("Macchinari per gruppo muscolare", allineato all'elenco con `.machine-head`).
+- **Descrizioni**: riscritte per home (ora cita Gorizia e l'indirizzo), foto (prima elencava spogliatoi e area corsi, che non sono nelle foto), macchinari (tutte e 7 le categorie), aggiornamenti e abbonati.
+- **Dati strutturati**: il JSON-LD `ExerciseGym` in `index.html` ha ora `priceRange` "€6–€370" e un `hasOfferCatalog` con i 12 prezzi del listino. **Se cambiano i prezzi vanno aggiornati anche lì**, oltre che in `abbonati.html` e nella fascia rossa della home.
+- **`profilo.html` cancellata davvero**: le note la davano per eliminata, ma il file era ancora nel repository e indicizzabile.
+- **Sitemap**: date aggiornate al 2026-12-04 (privacy invariata).
+- **Da fare fuori dal sito**: in Google Search Console inviare di nuovo `sitemap.xml` e chiedere l'indicizzazione di home e abbonati; completare il profilo Google Business della palestra (foto, orari, prezzi, link al sito).
 
 ## Diagnostica (11/09/2026, aggiornata)
 Eseguito un controllo completo su tutte e 6 le pagine (incluse `profilo.html` e il carosello hero, aggiunte dopo il primo giro): link interni/anchor, percorsi immagini su disco, ID duplicati, alt mancanti, placeholder testuali dimenticati, coerenza `target="_blank"`/`rel="noopener"`, coerenza filtro/categoria macchinari (7 categorie, 31 macchinari, nessuna orfana), console ed errori di rete, filtro macchinari, carosello recensioni (avanti/indietro/loop), lightbox foto (apertura/chiusura), carosello hero (automatico/manuale), tab e blocco invio form in "Profilo", menu mobile (apertura/chiusura/click fuori), overflow orizzontale a 1440px/980px/375px. Nessun errore residuo trovato.

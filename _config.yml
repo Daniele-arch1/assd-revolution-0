@@ -5,3 +5,24 @@ exclude:
   - README.md
   - serve.ps1
   - img/logo.webp
+  # Immagini non usate dal sito (screenshot, duplicati con spazi nel nome, vecchi JPEG
+  # sostituiti dalle versioni WebP): restano nel repository ma non vengono pubblicate.
+  - "img/A.S.D. Revolution Sport - Google Chrome 11_09_2026 14_50_32.png"
+  - "img/A.S.D. Revolution Sport - Google Chrome 11_09_2026 14_50_38.png"
+  - "img/A.S.D. Revolution Sport - Google Chrome 11_09_2026 14_50_55.png"
+  - "img/A.S.D. Revolution Sport - Google Chrome 11_09_2026 14_51_10.png"
+  - "img/A.S.D. Revolution Sport - Google Chrome 11_09_2026 14_51_32.png"
+  - "img/A.S.D. Revolution Sport - Google Chrome 11_09_2026 14_51_46.png"
+  - "img/A.S.D. Revolution Sport - Google Chrome 11_09_2026 14_51_51.png"
+  - "img/Circuit training corso.png"
+  - "img/Hero scorrimento 2.jpeg"
+  - "img/gatto palestra.jpeg"
+  - "img/hero scorrimento 1.jpeg"
+  - "img/hero scorrimento 3.jpeg"
+  - "img/palestra foto.webp"
+  - "img/reception-palestra-gorizia.jpeg"
+  - "img/sacco-boxe-palestra-gorizia.jpeg"
+  - "img/sala-cardio-cyclette-gorizia.jpeg"
+  - "img/staff palestra.jpeg"
+  - "img/staff-revolution-sport-gorizia.jpeg"
+  - "img/zona corpo libero e macchinari.webp"

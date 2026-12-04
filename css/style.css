@@ -1085,6 +1085,13 @@ p {
   display: none;
 }
 
+/* Titolo sopra l'elenco: stessa colonna dell'elenco (820px, centrata) */
+.section-head.machine-head {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .machine-catalog {
   display: flex;
   flex-direction: column;
@@ -1986,9 +1993,16 @@ p {
 /* ---------- Classi che sostituiscono gli stili inline ----------
    La Content Security Policy delle pagine vieta gli attributi style="":
    ogni ritocco puntuale va scritto qui come classe. */
-.hero-slide-1 { background-image: url("../img/allenamento-macchinari-palestra-gorizia.jpeg"); }
-.hero-slide-2 { background-image: url("../img/sala-cardio-cyclette-gorizia.jpeg"); }
-.hero-slide-3 { background-image: url("../img/sacco-boxe-palestra-gorizia.jpeg"); }
+.hero-slide-1 { background-image: url("../img/allenamento-macchinari-palestra-gorizia.webp"); }
+.hero-slide-2 { background-image: url("../img/sala-cardio-cyclette-gorizia.webp"); }
+.hero-slide-3 { background-image: url("../img/sacco-boxe-palestra-gorizia.webp"); }
+
+/* Su mobile le foto dell'hero e dei riquadri usano la versione da 800px (più leggera) */
+@media (max-width: 760px) {
+  .hero-slide-1 { background-image: url("../img/allenamento-macchinari-palestra-gorizia-800.webp"); }
+  .hero-slide-2 { background-image: url("../img/sala-cardio-cyclette-gorizia-800.webp"); }
+  .hero-slide-3 { background-image: url("../img/sacco-boxe-palestra-gorizia-800.webp"); }
+}
 
 .info-row.info-row-last {
   border-bottom: none;
