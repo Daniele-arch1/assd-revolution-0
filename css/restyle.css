@@ -905,13 +905,29 @@ button {
     gap: 32px;
   }
 
+  /* Altezza fissa, niente aspect-ratio: con aspect-ratio 4/3 i 360px minimi
+     del desktop forzavano una larghezza di 480px e la pagina scorreva di lato
+     su mobile; inoltre sui telefoni piccoli il testo del consenso veniva tagliato */
   #dove-siamo .map-frame {
-    height: auto;
-    aspect-ratio: 4 / 3;
+    width: 100%;
+    height: 320px;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  #dove-siamo .location-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 760px) {
+  /* Titoli larghi (Archivo 125%, maiuscolo): a 40px "MACCHINARI" e "PRIVACY"
+     superavano lo schermo sui telefoni piccoli (320px) */
+  .page-banner h1 {
+    font-size: clamp(28px, 10vw, 40px);
+    overflow-wrap: break-word;
+  }
+
   .hero-content {
     padding: 0;
   }

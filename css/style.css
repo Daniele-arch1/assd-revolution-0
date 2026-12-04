@@ -1845,6 +1845,12 @@ p {
   text-decoration: underline;
 }
 
+/* Indirizzi e nomi tecnici lunghi vanno a capo invece di allargare la pagina */
+.legal-page a,
+.legal-page code {
+  overflow-wrap: anywhere;
+}
+
 .legal-page .table-wrap {
   overflow-x: auto;
   margin: 16px 0 26px;
