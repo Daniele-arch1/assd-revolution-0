@@ -338,6 +338,43 @@
     ["09:00", "13:00"]       // Sabato
   ];
 
+  /* Orari speciali per data (feste, chiusure): hanno la precedenza su HOURS.
+     null = chiuso tutto il giorno. Le date passate si possono lasciare: non
+     vengono più usate. Tenere allineata la sezione #orari-feste in index.html. */
+  var SPECIAL_HOURS = {
+    "2026-12-24": ["09:00", "13:00"],
+    "2026-12-25": null,
+    "2026-12-26": null,
+    "2026-12-27": null,
+    "2026-12-31": ["09:00", "13:00"],
+    "2027-01-01": null,
+    "2027-01-02": null,
+    "2027-01-03": null
+  };
+
+  function dateKey(date) {
+    var m = date.getMonth() + 1, d = date.getDate();
+    return date.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
+  }
+
+  // Orario di un giorno preciso: prima gli orari speciali, poi quelli settimanali
+  function slotFor(date) {
+    var key = dateKey(date);
+    if (Object.prototype.hasOwnProperty.call(SPECIAL_HOURS, key)) return SPECIAL_HOURS[key];
+    return HOURS[date.getDay()];
+  }
+
+  function isSpecialDay(date) {
+    return Object.prototype.hasOwnProperty.call(SPECIAL_HOURS, dateKey(date));
+  }
+
+  // Avviso "Orari delle feste": nascosto dopo la data in data-hide-after
+  var holidayBox = document.getElementById("orari-feste");
+  if (holidayBox) {
+    var hideAfter = holidayBox.getAttribute("data-hide-after");
+    if (hideAfter && dateKey(new Date()) > hideAfter) holidayBox.hidden = true;
+  }
+
   function toMinutes(hhmm) {
     var parts = hhmm.split(":");
     return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
@@ -347,19 +384,21 @@
     var now = new Date();
     var day = now.getDay();
     var nowMin = now.getHours() * 60 + now.getMinutes();
-    var today = HOURS[day];
+    var today = slotFor(now);
 
     if (today && nowMin >= toMinutes(today[0]) && nowMin < toMinutes(today[1])) {
       return { open: true, text: "Aperto ora · Chiude alle " + today[1] };
     }
 
     // trova la prossima apertura, scorrendo i prossimi 7 giorni
-    for (var i = 0; i <= 7; i++) {
-      var d = (day + i) % 7;
-      var slot = HOURS[d];
+    // scorre i giorni successivi (14, per superare anche più giorni di chiusura di fila)
+    for (var i = 0; i <= 14; i++) {
+      var date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      var d = date.getDay();
+      var slot = slotFor(date);
       if (!slot) continue;
       if (i === 0 && nowMin >= toMinutes(slot[1])) continue;
-      var label = i === 0 ? "oggi" : (i === 1 ? "domani" : WEEK_LABELS[d].toLowerCase());
+      var label = i === 0 ? "oggi" : (i === 1 ? "domani" : WEEK_LABELS[d].toLowerCase() + (i > 6 ? " " + date.getDate() : ""));
       return { open: false, text: "Chiuso · Apre " + label + " alle " + slot[0] };
     }
     return { open: false, text: "Orari non disponibili" };
@@ -376,8 +415,9 @@
   var todayIndex = new Date().getDay();
   var todayText = document.getElementById("hoursToday");
   if (todayText) {
-    var todaySlot = HOURS[todayIndex];
-    todayText.textContent = WEEK_LABELS[todayIndex] + " · " + (todaySlot ? todaySlot[0] + " – " + todaySlot[1] : "Chiuso");
+    var todaySlot = slotFor(new Date());
+    todayText.textContent = WEEK_LABELS[todayIndex] + " · " + (todaySlot ? todaySlot[0] + " – " + todaySlot[1] : "Chiuso") +
+      (isSpecialDay(new Date()) ? " (orario delle feste)" : "");
   }
 
   var hoursBody = document.getElementById("hoursTableBody");

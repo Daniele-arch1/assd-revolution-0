@@ -210,6 +210,38 @@
   </div>
 </section>
 
+<!-- ============ ORARI DELLE FESTE ============
+     Si nasconde da solo dopo l'ultima data (data-hide-after, gestito da js/main.js).
+     Gli stessi orari sono in SPECIAL_HOURS di js/main.js: se cambiano, aggiornare entrambi. -->
+<section class="holiday-hours" id="orari-feste" aria-labelledby="holidayTitle" data-hide-after="2027-01-03">
+  <div class="container holiday-inner">
+    <div class="holiday-head">
+      <span class="holiday-eyebrow">Avviso</span>
+      <h2 id="holidayTitle">Orari delle feste</h2>
+      <p>Durante le festività la palestra cambia orario. Negli altri giorni gli orari restano quelli di sempre.</p>
+    </div>
+    <ul class="holiday-list">
+      <li>
+        <span class="holiday-date">Giovedì 24 dicembre</span>
+        <span class="holiday-time is-open">Aperto 09:00 – 13:00</span>
+      </li>
+      <li>
+        <span class="holiday-date">Venerdì 25 – domenica 27 dicembre</span>
+        <span class="holiday-time is-closed">Chiuso</span>
+      </li>
+      <li>
+        <span class="holiday-date">Giovedì 31 dicembre</span>
+        <span class="holiday-time is-open">Aperto 09:00 – 13:00</span>
+      </li>
+      <li>
+        <span class="holiday-date">Venerdì 1 – domenica 3 gennaio</span>
+        <span class="holiday-time is-closed">Chiuso</span>
+      </li>
+    </ul>
+    <p class="holiday-foot">Da lunedì 4 gennaio si torna agli orari normali. Buone feste da tutto lo staff!</p>
+  </div>
+</section>
+
 <!-- ============ PREZZI IN BREVE ============ -->
 <section class="price-strip" aria-label="Prezzi in breve">
   <div class="container price-strip-inner">
@@ -301,7 +333,7 @@
                 <tbody id="hoursTableBody"></tbody>
               </table>
               <div class="closure-note">
-                <strong>Chiusure straordinarie:</strong> nessuna comunicazione al momento. Eventuali chiusure per festività verranno pubblicate in questa sezione.
+                <strong>Orari delle feste:</strong> giovedì 24 e giovedì 31 dicembre aperti solo la mattina (09:00 – 13:00); chiusi da venerdì 25 a domenica 27 dicembre e da venerdì 1 a domenica 3 gennaio. <a href="#orari-feste">Vedi tutti gli orari delle feste</a>.
               </div>
             </div>
           </div>
