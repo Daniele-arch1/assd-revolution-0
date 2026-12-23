@@ -123,6 +123,12 @@ Per un sito solo informativo, senza login né moduli, il rischio concreto è bas
 - **Sitemap**: date aggiornate al 2026-12-04 (privacy invariata).
 - **Da fare fuori dal sito**: in Google Search Console inviare di nuovo `sitemap.xml` e chiedere l'indicizzazione di home e abbonati; completare il profilo Google Business della palestra (foto, orari, prezzi, link al sito).
 
+## Orari delle feste (23/12/2026)
+- **Sezione in home** `#orari-feste` (tra hero e fascia prezzi): elenco delle date con orario ridotto o chiusura. Si nasconde da sola il giorno dopo la data scritta in `data-hide-after` (ora `2027-01-03`), quindi non va tolta a mano.
+- **`SPECIAL_HOURS` in `js/main.js`**: orari per data (`"AAAA-MM-GG": ["09:00", "13:00"]`, oppure `null` = chiuso). Hanno la precedenza sugli orari settimanali `HOURS`, quindi il badge "Aperto/Chiuso" in hero e la riga "Oggi" del riquadro orari seguono le feste (con la scritta "orario delle feste").
+- **Per le prossime feste**: aggiornare le date in `SPECIAL_HOURS`, l'elenco `<ul class="holiday-list">` e `data-hide-after` in `index.html`, e la nota "Orari delle feste" nel riquadro orari (`.closure-note`). Le date passate in `SPECIAL_HOURS` si possono lasciare o cancellare: non danno fastidio.
+- Dopo le feste la nota nel riquadro orari resta: va riportata a "Chiusure straordinarie: nessuna comunicazione al momento" quando non serve più.
+
 ## Diagnostica (11/09/2026, aggiornata)
 Eseguito un controllo completo su tutte e 6 le pagine (incluse `profilo.html` e il carosello hero, aggiunte dopo il primo giro): link interni/anchor, percorsi immagini su disco, ID duplicati, alt mancanti, placeholder testuali dimenticati, coerenza `target="_blank"`/`rel="noopener"`, coerenza filtro/categoria macchinari (7 categorie, 31 macchinari, nessuna orfana), console ed errori di rete, filtro macchinari, carosello recensioni (avanti/indietro/loop), lightbox foto (apertura/chiusura), carosello hero (automatico/manuale), tab e blocco invio form in "Profilo", menu mobile (apertura/chiusura/click fuori), overflow orizzontale a 1440px/980px/375px. Nessun errore residuo trovato.
 
